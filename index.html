@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCI Phase 3: Design - Omaima (132)</title>
+    <style>
+        /* 1. Variables & Base Setup - Matched to Phase 1 [cite: 1] */
+        :root {
+            --primary: #2563eb;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text-muted: #64748b;
+            --bg-body: #e2e8f0;
+        }
+
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+            line-height: 1.6; 
+            color: var(--dark); 
+            background-color: var(--bg-body); 
+            margin: 0; 
+            padding: 20px;
+        }
+
+        /* 2. Layout Containers [cite: 1] */
+        .wrapper { 
+            max-width: 1000px; 
+            margin: 40px auto; 
+            background: white; 
+            border-radius: 16px; 
+            overflow: hidden; 
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); 
+        }
+
+        .header { 
+            background: var(--dark); 
+            color: white; 
+            padding: 40px; 
+            text-align: center; 
+        }
+
+        .content { padding: 40px; }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 30px; 
+            margin-top: 20px; 
+        }
+
+        /* 3. Typography & Components [cite: 1] */
+        h1 { margin: 0; font-size: 2.2rem; letter-spacing: -1px; }
+        
+        h2 { 
+            border-left: 4px solid var(--primary); 
+            padding-left: 15px; 
+            font-size: 1.5rem; 
+            margin-top: 40px; 
+        }
+
+        h3 { color: var(--primary); margin-bottom: 10px; }
+
+        .card { 
+            background: var(--light); 
+            padding: 25px; 
+            border-radius: 12px; 
+            border: 1px solid #e2e8f0; 
+            text-align: center;
+        }
+
+        .card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .key-badge { 
+            background: var(--primary); 
+            color: white;
+            padding: 2px 8px; 
+            border-radius: 4px; 
+            font-family: monospace; 
+            font-weight: bold;
+        }
+
+        /* 4. Deployment/Canvas Section [cite: 1] */
+        .deployment-zone { 
+            background: #1e293b; 
+            padding: 40px; 
+            border-radius: 12px; 
+            margin-top: 40px; 
+            color: white; 
+        }
+
+        .canvas-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 15px; 
+        }
+
+        .canvas-header h3 { color: white; margin: 0; }
+
+        canvas { 
+            background: white; 
+            display: block; 
+            margin: 0 auto; 
+            border-radius: 8px; 
+            cursor: crosshair; 
+            width: 800px; 
+            height: 500px; 
+            max-width: 100%;
+        }
+
+        .footer { 
+            text-align: center; 
+            padding: 30px; 
+            color: var(--text-muted); 
+            font-size: 0.85rem; 
+            border-top: 1px solid #e2e8f0; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="header">
+        <h1>PolyLine Editor: Phase 3</h1>
+        <p>Interaction Design & Precise Specification</p>
+        <p><strong>Omaima Fatima</strong> | Seat No: <strong>132</strong></p>
+    </div>
+
+    <div class="content">
+        <h2>Phase 3: Interaction Design Assets</h2>
+        <p>Following the <strong>Bird's-eye view (Figure 5.1)</strong>, this phase creates the visual and logical blueprints for the system[cite: 1, 26].</p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Interface Mockup</h3>
+                <p>Visual specification of the canvas and control layout.</p>
+                <img src="mockup.png" alt="Hand-drawn UI Mockup">
+            </div>
+            <div class="card">
+                <h3>Dialog Notation</h3>
+                <p>State transition diagram showing "Add" and "Move" logic.</p>
+                <img src="dialog_notation.png" alt="State Transition Diagram">
+            </div>
+        </div>
+
+        <h2>Design Principles Applied</h2>
+        <div class="grid">
+            <div class="card" style="text-align: left;">
+                <h3>HCI Principles [cite: 30]</h3>
+                <ul>
+                    <li><strong>Visibility:</strong> Mode indicators update in real-time.</li>
+                    <li><strong>Feedback:</strong> Lines follow the cursor during creation.</li>
+                    <li><strong>Consistency:</strong> Standardized keyboard triggers.</li>
+                </ul>
+            </div>
+            <div class="card" style="text-align: left;">
+                <h3>Interaction Logic</h3>
+                <p>The design ensures that users can recover from errors quickly using targeted vertex deletion and movement, bridging the gap between analysis and code[cite: 26].</p>
+            </div>
+        </div>
+
+        <div class="deployment-zone">
+            <div class="canvas-header">
+                <h3>Live Design Implementation</h3>
+                <div>Status: <strong style="color: #4ade80;">Active</strong></div>
+            </div>
+            <p style="font-size: 0.9em; opacity: 0.8; margin-bottom: 20px;">
+               
+            <canvas id="polylineCanvas"></canvas>
+        </div>
+
+        <div class="footer">
+            <p>Team: Bisma, Bilal, Omaima, Muzammil | HCI - CG Polyline Editor Project 2026</p>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
