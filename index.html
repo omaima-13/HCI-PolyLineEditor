@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HCI Phase 3: Design - Omaima (132)</title>
     <style>
-        /* 1. Variables & Base Setup - Matched to Phase 1 [cite: 1] */
+        /* 1. Variables & Base Setup */
         :root {
             --primary: #2563eb;
             --dark: #0f172a;
@@ -23,7 +23,7 @@
             padding: 20px;
         }
 
-        /* 2. Layout Containers [cite: 1] */
+        /* 2. Layout Containers */
         .wrapper { 
             max-width: 1000px; 
             margin: 40px auto; 
@@ -49,7 +49,7 @@
             margin-top: 20px; 
         }
 
-        /* 3. Typography & Components [cite: 1] */
+        /* 3. Typography & Components */
         h1 { margin: 0; font-size: 2.2rem; letter-spacing: -1px; }
         
         h2 { 
@@ -86,10 +86,10 @@
             font-weight: bold;
         }
 
-        /* 4. Deployment/Canvas Section [cite: 1] */
+        /* 4. Deployment/App Layout - Integrated for app.js */
         .deployment-zone { 
             background: #1e293b; 
-            padding: 40px; 
+            padding: 30px; 
             border-radius: 12px; 
             margin-top: 40px; 
             color: white; 
@@ -104,15 +104,60 @@
 
         .canvas-header h3 { color: white; margin: 0; }
 
+        .app-layout {
+            display: flex;
+            gap: 20px;
+            height: 500px;
+        }
+
+        /* ID canvasWrapper is required by app.js for resizing */
+        .canvas-container {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
         canvas { 
-            background: white; 
             display: block; 
-            margin: 0 auto; 
-            border-radius: 8px; 
-            cursor: crosshair; 
-            width: 800px; 
-            height: 500px; 
-            max-width: 100%;
+            width: 100%; 
+            height: 100%; 
+            cursor: crosshair;
+        }
+
+        .tools-panel {
+            width: 250px;
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border: 1px solid #334155;
+        }
+
+        .status-box {
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            color: #4ade80;
+            border: 1px solid #334155;
+            font-size: 0.9em;
+        }
+
+        .shortcut-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .shortcut-list li {
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            font-size: 0.85em;
         }
 
         .footer { 
@@ -135,7 +180,7 @@
 
     <div class="content">
         <h2>Phase 3: Interaction Design Assets</h2>
-        <p>Following the <strong>Bird's-eye view (Figure 5.1)</strong>, this phase creates the visual and logical blueprints for the system[cite: 1, 26].</p>
+        <p>Following the <strong>Bird's-eye view (Figure 5.1)</strong>, this phase creates the visual and logical blueprints for the system.</p>
 
         <div class="grid">
             <div class="card">
@@ -153,7 +198,7 @@
         <h2>Design Principles Applied</h2>
         <div class="grid">
             <div class="card" style="text-align: left;">
-                <h3>HCI Principles [cite: 30]</h3>
+                <h3>HCI Principles</h3>
                 <ul>
                     <li><strong>Visibility:</strong> Mode indicators update in real-time.</li>
                     <li><strong>Feedback:</strong> Lines follow the cursor during creation.</li>
@@ -162,7 +207,7 @@
             </div>
             <div class="card" style="text-align: left;">
                 <h3>Interaction Logic</h3>
-                <p>The design ensures that users can recover from errors quickly using targeted vertex deletion and movement, bridging the gap between analysis and code[cite: 26].</p>
+                <p>The design ensures that users can recover from errors quickly using targeted vertex deletion and movement, bridging the gap between analysis and code.</p>
             </div>
         </div>
 
@@ -171,9 +216,27 @@
                 <h3>Live Design Implementation</h3>
                 <div>Status: <strong style="color: #4ade80;">Active</strong></div>
             </div>
-            <p style="font-size: 0.9em; opacity: 0.8; margin-bottom: 20px;">
-               
-            <canvas id="polylineCanvas"></canvas>
+            
+            <div class="app-layout">
+                <div class="canvas-container" id="canvasWrapper">
+                    <canvas id="polylineCanvas"></canvas>
+                </div>
+
+                <div class="tools-panel">
+                    <h4 style="margin:0; font-size: 1rem;">Control Panel</h4>
+                    
+                    <div id="currentStatus" class="status-box">Mode:<br><strong>Idle</strong></div>
+                    
+                    <div style="flex-grow: 1;"></div>
+                    <ul class="shortcut-list">
+                        <li><span class="key-badge">B</span> Begin New Line</li>
+                        <li><span class="key-badge">M</span> Move Vertex</li>
+                        <li><span class="key-badge">D</span> Delete Vertex</li>
+                        <li><span class="key-badge">R</span> Reset Canvas</li>
+                        <li><span class="key-badge">Q</span> Quit App</li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
         <div class="footer">
