@@ -13,7 +13,7 @@ I am responsible for Phase 3 (Design) of the Interaction Design process. My role
 * `index.html`: My design gallery and the live deployment link.
 ## Live Deployment
 View my requirements documentation and the live application here:  
-**https://github.com/omaima-13/PolyLineEditor**
+**https://omaima-13.github.io/HCI-PolyLineEditor/**
 ## Team Repositories
 * **Student A (Requirements):** Bisma (B23110006022) - [https://github.com/BismaLimbada/PolylineEditor/]
 * **Student B (Analysis):** Muhammad Bilal Shahid (B23110006091) - [https://github.com/GfxPeak/hci-cg-PolylineEditor]
