@@ -16,6 +16,6 @@ View my requirements documentation and the live application here:
 **https://omaima-13.github.io/HCI-PolyLineEditor/**
 ## Team Repositories
 * **Student A (Requirements):** Bisma (B23110006022) - [https://github.com/BismaLimbada/PolylineEditor/]
-* **Student B (Analysis):** Muhammad Bilal Shahid (B23110006091) - [https://github.com/GfxPeak/hci-cg-PolylineEditor]
+* **Student B (Analysis):** Muhammad Bilal Shahid (B23110006091) - [https://github.com/BilalShahid-dev/hci-cg-PolylineEditor]
 * **Student C (Design):** Omaima Fatima (B23110006132) - [https://github.com/omaima-13/PolyLineEditor]
 * **Student D (Implementation):** Muzammil Hussain (B23110006108) - [https://github.com/muzammilhussainnn/PolylLineEditor]
